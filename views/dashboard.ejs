@@ -1,0 +1,33 @@
+<div class="hero">
+  <h1>Welcome back, <%= user.username %></h1>
+  <p>Share your thoughts, manage your stories, and keep your blog fresh.</p>
+  <a class="btn primary" href="/posts/new">Create New Post</a>
+</div>
+
+<section class="card">
+  <div class="section-heading">
+    <h2>Your Recent Posts</h2>
+    <a class="btn secondary" href="/posts">Browse All Posts</a>
+  </div>
+  <% if (posts.length === 0) { %>
+    <p>No posts yet. Start your first article today.</p>
+  <% } else { %>
+    <div class="post-list">
+      <% posts.forEach(post => { %>
+        <article class="post-item">
+          <div>
+            <h3><a href="/posts/<%= post.id %>"><%= post.title %></a></h3>
+            <p class="meta">By <%= post.username %> • <%= new Date(post.created_at).toLocaleDateString() %></p>
+            <p><%= post.content.slice(0, 140) %><%= post.content.length > 140 ? '...' : '' %></p>
+          </div>
+          <div class="actions">
+            <a class="btn small" href="/posts/<%= post.id %>/edit">Edit</a>
+            <form action="/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+              <button class="btn danger small" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

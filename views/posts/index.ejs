@@ -1,0 +1,23 @@
+<section class="card">
+  <div class="section-heading">
+    <h1>Explore Blog Posts</h1>
+    <form action="/posts" method="GET" class="search-form">
+      <input type="text" name="search" placeholder="Search posts" value="<%= search %>" />
+      <button class="btn secondary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <p>No posts found for that search.</p>
+  <% } else { %>
+    <div class="post-list">
+      <% posts.forEach(post => { %>
+        <article class="post-item">
+          <h3><a href="/posts/<%= post.id %>"><%= post.title %></a></h3>
+          <p class="meta">By <%= post.username %> • <%= new Date(post.created_at).toLocaleDateString() %></p>
+          <p><%= post.content.slice(0, 180) %><%= post.content.length > 180 ? '...' : '' %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

@@ -1,0 +1,26 @@
+{
+  "name": "codtech-blog-app",
+  "version": "1.0.0",
+  "description": "A full stack blog application built with Express, SQLite, EJS, and bcrypt.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "blog",
+    "express",
+    "sqlite",
+    "ejs",
+    "authentication"
+  ],
+  "author": "CODTECH Internship",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.0",
+    "express": "^4.21.2",
+    "express-session": "^1.5.0",
+    "sqlite3": "^5.1.7"
+  }
+}

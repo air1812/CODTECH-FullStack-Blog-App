@@ -1,0 +1,15 @@
+<section class="card single-post">
+  <h1><%= post.title %></h1>
+  <p class="meta">By <%= post.username %> • <%= new Date(post.created_at).toLocaleDateString() %></p>
+  <div class="post-body">
+    <%= post.content %>
+  </div>
+  <% if (user && user.id === post.author_id) { %>
+    <div class="actions">
+      <a class="btn secondary" href="/posts/<%= post.id %>/edit">Edit</a>
+      <form action="/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+        <button class="btn danger" type="submit">Delete</button>
+      </form>
+    </div>
+  <% } %>
+</section>

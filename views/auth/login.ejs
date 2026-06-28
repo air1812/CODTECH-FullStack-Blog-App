@@ -1,0 +1,23 @@
+<div class="auth-grid">
+  <section class="card auth-card">
+    <h1>Welcome Back</h1>
+    <p>Sign in to manage your posts and explore new stories.</p>
+    <% if (errors.length) { %>
+      <ul class="errors">
+        <% errors.forEach(error => { %>
+          <li><%= error %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <form action="/login" method="POST" class="auth-form">
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+      <label>Password
+        <input type="password" name="password" required />
+      </label>
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+    <p class="switch-link">New here? <a href="/register">Create an account</a></p>
+  </section>
+</div>
